@@ -65,6 +65,9 @@ def download_course_content(session, course_url, base_folder="."):
             continue
         fname = f"{name}{ext}"
         path = os.path.join(out_dir, fname)
+        if os.path.isfile(path):
+            print(f"  [↩] Skipped existing file: {fname}")
+            continue
 
         fresp = session.get(file_url)
         if fresp.status_code == 200:
